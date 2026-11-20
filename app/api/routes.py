@@ -20,6 +20,9 @@ router = APIRouter()
 # Initialise in FastAPI lifespan; here it's a module-level stub.
 _async_client: httpx.AsyncClient | None = None
 
+# TODO (c05 lesson 1.4): импортировать Router, RouteRequest, route_safely из app.routing.router
+# и создать маршрутизатор уровня модуля: _router = Router()
+
 # RAG retriever — stub from M2 L2; full async implementation in Course 2.
 _retriever = RAGRetriever(index=[])
 
@@ -65,6 +68,11 @@ async def query(request: QueryRequest) -> JSONResponse:
     start = time.perf_counter()
 
     try:
+        # TODO (c05 lesson 1.4): принять решение маршрутизации ДО поиска:
+        #   decision = route_safely(_router, RouteRequest(text=request.text))
+        # Пока решение только вычисляется (passthrough) и не влияет на ответ.
+        # Модуль 5 курса 5: использовать decision.model при вызове LLM.
+
         # Step 1: parallel retrieval — both sources run concurrently
         primary_docs, metadata = await asyncio.wait_for(
             asyncio.gather(
