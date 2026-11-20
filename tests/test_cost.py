@@ -169,12 +169,17 @@ class TestConfigLoading:
 
 @pytest.mark.integration
 class TestRegistryFile:
-    """Пока файла models.yaml нет (он появится в уроке 2.3) — тест пропускается."""
+    """Файл models.yaml появился в уроке 2.3: цены в нём должны совпадать с теми, что считает калькулятор."""
 
     def test_yaml_registry_matches_calculator(self):
         path = Path(__file__).resolve().parents[1] / "app" / "routing" / "models.yaml"
         if not path.exists():
             pytest.skip("app/routing/models.yaml появится в уроке 2.3")
-        yaml = pytest.importorskip("yaml")
-        raw = yaml.safe_load(path.read_text(encoding="utf-8"))
-        assert DEFAULT_MODEL in prices_from_dict(raw.get("models", raw))
+        pytest.importorskip("yaml")
+        from app.routing.registry import load_registry
+
+        registry = load_registry(path)
+        assert DEFAULT_MODEL in registry
+        assert registry.prices() == DEFAULT_PRICES
+        calc = CostCalculator(registry.prices())
+        assert calc.cost(DEFAULT_MODEL, 500, 120) == pytest.approx(1.998)

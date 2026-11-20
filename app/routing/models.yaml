@@ -1,0 +1,37 @@
+# Реестр моделей «Навигатора». Читает app/routing/registry.py (файл в UTF-8).
+# Цены — в рублях за 1 млн токенов, как в счёте. Для зарубежных моделей это пересчёт
+# по курсу на дату prices_as_of (≈ 25 и 50 $ за млн при 108 ₽/$), поэтому дата обязательна.
+version: 1
+prices_as_of: "2026-11-01"
+
+models:
+  strong-default:
+    tier: frontier                # small | mid | frontier
+    capability: 3                 # 1 — простые запросы, 2 — средние, 3 — сложные
+    hosting: foreign_cloud        # on_premises | domestic_cloud | foreign_cloud
+    data_residency: foreign       # russia | foreign — где обрабатываются данные
+    personal_data_allowed: false  # 152-ФЗ: можно ли отправлять персональные данные
+    currency_exposure: USD        # только у зарубежных: чем привязана цена к курсу
+    context_window: 128000        # вход + выход, токенов
+    max_output_tokens: 8192
+    chars_per_token: 2.4          # замер на русском тексте (урок 2.1)
+    max_concurrent: 8             # квота: одновременных запросов (урок 1.4)
+    price:                        # ключи — как в prices_from_dict (app/routing/cost.py)
+      input_per_mtok: 2700
+      output_per_mtok: 5400
+      cached_input_per_mtok: 1350
+      batch_multiplier: 0.5
+    latency:                      # параметры из урока 1.3
+      network_s: 0.25
+      queue_s: 0.3
+      ttft_base_s: 0.8
+      ttft_per_1k_input_s: 0.25
+      tokens_per_s: 80
+
+  # TODO: добавьте mid-domestic по образцу strong-default (значения — в описании задания):
+  #       tier mid, capability 2, domestic_cloud, данные в России, персональные данные разрешены,
+  #       без currency_exposure, цена 540 / 1080 без кеша и пакетной скидки, 10 одновременных запросов
+
+  # TODO: добавьте small-local (своё оборудование, значения — в описании задания):
+  #       tier small, capability 1, on_premises, данные в России, персональные данные разрешены,
+  #       без currency_exposure, цена 135 / 270, 16 одновременных запросов
