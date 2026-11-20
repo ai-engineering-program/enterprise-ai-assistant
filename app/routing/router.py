@@ -30,6 +30,7 @@ class RouteRequest:
     text: str
     request_id: str = ""
     department: str = ""
+    attachments: int = 0   # число вложений (c05 lesson 3.1); без вложений — 0
 
 
 @dataclass(frozen=True)
