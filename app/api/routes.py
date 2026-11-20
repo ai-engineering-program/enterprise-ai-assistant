@@ -23,6 +23,10 @@ _async_client: httpx.AsyncClient | None = None
 # TODO (c05 lesson 1.4): импортировать Router, RouteRequest, route_safely из app.routing.router
 # и создать маршрутизатор уровня модуля: _router = Router()
 
+# TODO (c05 lesson 2.2): импортировать PromptParts, account_request из app.routing.cost_breakdown,
+# CostCalculator, DEFAULT_PRICES из app.routing.cost и DEFAULT_MODEL из app.routing.router,
+# создать калькулятор уровня модуля: _cost_calculator = CostCalculator(DEFAULT_PRICES)
+
 # RAG retriever — stub from M2 L2; full async implementation in Course 2.
 _retriever = RAGRetriever(index=[])
 
@@ -93,6 +97,14 @@ async def query(request: QueryRequest) -> JSONResponse:
         #     timeout=LLM_TIMEOUT,
         # )
         answer = f"[stub] context={len(context)} chars, query={request.text[:50]}"
+
+        # TODO (c05 lesson 2.2): записать в журнал разбивку стоимости запроса по составляющим:
+        #   account_request(_cost_calculator, DEFAULT_MODEL,
+        #                   PromptParts(rag=context, question=request.text), answer,
+        #                   request_id=uuid.uuid4().hex)
+        # Ответ и заголовки не меняются; account_request не бросает исключений, а тексты в журнал не пишет.
+        # Когда появится вызов LLM: передать usage=TokenUsage(...) из ответа провайдера, а в PromptParts —
+        # системную инструкцию, описания инструментов и историю диалога.
 
         elapsed_ms = int((time.perf_counter() - start) * 1000)
         return JSONResponse(
