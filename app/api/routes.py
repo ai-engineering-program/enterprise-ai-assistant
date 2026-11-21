@@ -40,6 +40,20 @@ _async_client: httpx.AsyncClient | None = None
 #      объектов {"path", "model", "count", "ttft", "total", "reliable"}; ключи-кортежи в JSON не годятся.
 #      В реальной системе вместо этого экспортируйте гистограммы в Prometheus или VictoriaMetrics.
 
+# TODO (c05 lesson 4.3): бюджеты задержки, потоковый вывод и учёт брошенных запросов
+#   (app/routing/latency_budget.py и app/routing/streaming.py).
+#   1. Создайте на весь процесс ABANDONMENT_LEDGER = AbandonmentLedger().
+#   2. Добавьте POST /query/stream: StreamingResponse(stream_events(...), media_type="text/event-stream",
+#      headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"}) — без этого прокси копит ответ целиком.
+#      Источники: stage_names — названия стадий по мере выполнения конвейера, tokens — потоковый ответ модели
+#      (пока заглушка), is_disconnected=request.is_disconnected, on_abandon — запись в ABANDONMENT_LEDGER
+#      со статусом STATUS_ABANDONED; завершённый ответ записывается со статусом STATUS_COMPLETED.
+#   3. Раз в HEARTBEAT_INTERVAL_S секунд без событий отправляйте HEARTBEAT_COMMENT (прокси рвёт молчащее соединение).
+#   4. Добавьте GET /metrics/abandonment: ABANDONMENT_LEDGER.summary() списком объектов
+#      {"path", "request_class", "count", "abandoned", "rate", "seen_nothing_share"}.
+#   5. Бюджет маршрута берите через budget_for(path_decision.path, decision.request_class); вердикт
+#      check_budget(...) пишите в журнал рядом с задержкой. Текст вопроса в журнал не пишите.
+
 # RAG retriever — stub from M2 L2; full async implementation in Course 2.
 _retriever = RAGRetriever(index=[])
 
