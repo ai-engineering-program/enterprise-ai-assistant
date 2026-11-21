@@ -96,6 +96,20 @@ _async_client: httpx.AsyncClient | None = None
 #      или honest_refusal. Коды auth и insufficient_balance — сразу тревога дежурному.
 #   6. GET /metrics/routing: добавьте FALLBACK_STATS.snapshot().
 
+# TODO (c05 lesson 6.2): повторы на той же модели (app/routing/retry.py). Повторяет ТОЛЬКО этот слой.
+#   1. SDK провайдера: max_retries=0 (урок 2.2). Прокси и балансировщик перед провайдером: повторов нет. Мобильный клиент
+#      не повторяет автоматически: на 503 он получает Retry-After и показывает кнопку «Повторить».
+#   2. На весь процесс: RETRY_BUDGETS = make_budgets([...модели из fallbacks.yaml...]) (10% и запас 10 на провайдера),
+#      RETRY_POLICY = RetryPolicy(), RETRY_STATS = RetryStats(). Старый декоратор повторов в клиенте модели удалите.
+#   3. Вместо call_with_fallback(...) из шага 6.1 вызовите call_with_retries_and_fallback(chain, call, budgets=RETRY_BUDGETS,
+#      policy=RETRY_POLICY, remaining_s=deadline.remaining, stats=RETRY_STATS, expected_call_s=<время вызова по модели и классу>,
+#      idempotent=<True для чтения, False для инструментов с побочным эффектом>, <остальные аргументы как в 6.1>).
+#   4. Retry-After из ответа провайдера разберите parse_retry_after(...) и положите в ProviderError.retry_after_s.
+#   5. Потоковый ответ: после первого отправленного события token ошибку оберните в PartialResponseError(delivered_chars=...):
+#      клиенту уходит событие error и done, повтора нет.
+#   6. result.reason уже содержит retried:<модель>:<n>; GET /metrics/routing: добавьте RETRY_STATS.snapshot() и
+#      снимки бюджетов (budget.snapshot() по моделям).
+
 # RAG retriever — stub from M2 L2; full async implementation in Course 2.
 _retriever = RAGRetriever(index=[])
 
