@@ -54,6 +54,23 @@ _async_client: httpx.AsyncClient | None = None
 #   5. Бюджет маршрута берите через budget_for(path_decision.path, decision.request_class); вердикт
 #      check_budget(...) пишите в журнал рядом с задержкой. Текст вопроса в журнал не пишите.
 
+# TODO (c05 lesson 4.4): защита от коллапса задержек (app/routing/latency_guard.py).
+#   1. На весь процесс создайте GUARD_WINDOW = SlidingWindowLatency(time.monotonic) и ограничители параллелизма
+#      GUARD_LIMITERS: small-local — 16, mid-domestic — 6 из квоты 10 (остальные 4 слота — соседям по договору),
+#      strong-default — 8, везде max_waiting равен limit. Замены: ALTERNATIVES = {"mid-domestic": ["strong-default"],
+#      "strong-default": ["mid-domestic"], "small-local": ["mid-domestic"]}. GUARD = LatencyGuard(...).
+#   2. В начале /query создайте Deadline.from_budget(budget_for(path, class).total_s, time.monotonic) по бюджету из
+#      урока 4.3 (если пришёл заголовок DEADLINE_HEADER — Deadline.from_header, меньший из двух сроков).
+#   3. После выбора пути и ПЕРЕД вызовом модели: decision = GUARD.decide(model, deadline, reserve_s=<время стадий
+#      после ответа модели>, priority=...). Для ACTION_SHED верните 503 с заголовком Retry-After и без повтора на клиенте;
+#      для ACTION_REROUTE подставьте decision.model и запишите причину в журнал и в заголовок X-Guard-Reason.
+#   4. Слот: limiter.try_acquire() (или enter_queue + ожидание не дольше decision.wait_s), release() в finally.
+#      Таймаут вызова — deadline.timeout_for(reserve_s, cap_s=LLM_TIMEOUT), а не константа LLM_TIMEOUT.
+#   5. После вызова: GUARD_WINDOW.observe(model, длительность, timed_out=...) — в том числе для оборванных по таймауту.
+#   6. Страхующий запрос (по желанию): если первого токена нет к hedge_after_s (бюджет TTFT 2,5 с для среднего класса)
+#      и HedgeBudget.allow_hedge() — запустите вызов к замене, возьмите первый ответ и отмените второй вызов.
+#   7. GET /metrics/guard: по каждой модели count, p50, p95, timeout_share окна, in_flight, waiting.
+
 # RAG retriever — stub from M2 L2; full async implementation in Course 2.
 _retriever = RAGRetriever(index=[])
 
