@@ -1,0 +1,65 @@
+# Матрица возможностей моделей «Навигатора». Читает app/routing/capabilities.py (файл в UTF-8).
+# Оценки — доля верных ответов на размеченных наборах (урок 5.2), от 0 до 1.
+# Контекст, цены и допуск к персональным данным дублируют models.yaml (урок 2.3), чтобы файл
+# работал отдельно; согласованность двух файлов проверяет tests/test_capabilities.py.
+# Модель code-local пока есть только здесь: в models.yaml её занесёт подключение в каскад (урок 5.3).
+version: 1
+
+models:
+  small-local:
+    scores: {qa: 0.88, writing: 0.85, code: 0.52, bsl: 0.18, logs: 0.45, analysis: 0.35}
+    languages: {ru: 0.86, en: 0.90}   # доля ответов без ошибок языка на 200 заданиях
+    modalities: [text]
+    json_mode: false
+    reasoning_level: 0                # 0 — нет, 1 — короткие цепочки, 2 — длинные многошаговые
+    max_context: 16000
+    max_output: 2048
+    personal_data_allowed: true
+    chars_per_token: 2.8
+    price: {input_per_mtok: 135, output_per_mtok: 270}
+    evaluated_at: "2026-11-16"
+    samples: {qa: 400, writing: 200, code: 150, bsl: 90, logs: 80, analysis: 120}
+
+  mid-domestic:
+    scores: {qa: 0.90, writing: 0.90, code: 0.74, bsl: 0.35, logs: 0.66, analysis: 0.60}
+    languages: {ru: 0.92, en: 0.93}
+    modalities: [text]
+    json_mode: true
+    reasoning_level: 1
+    max_context: 32000
+    max_output: 4096
+    personal_data_allowed: true
+    chars_per_token: 3.8
+    price: {input_per_mtok: 540, output_per_mtok: 1080}
+    evaluated_at: "2026-11-16"
+    samples: {qa: 400, writing: 200, code: 150, bsl: 90, logs: 80, analysis: 120}
+
+  strong-default:
+    scores: {qa: 0.95, writing: 0.94, code: 0.88, bsl: 0.52, logs: 0.86, analysis: 0.90}
+    languages: {ru: 0.94, en: 0.96}
+    modalities: [text, image]         # единственная модель, которая видит фото ценников и полок
+    json_mode: true
+    reasoning_level: 2
+    max_context: 128000
+    max_output: 8192
+    personal_data_allowed: false
+    chars_per_token: 2.4
+    price: {input_per_mtok: 2700, output_per_mtok: 5400}
+    evaluated_at: "2026-11-16"
+    samples: {qa: 400, writing: 200, code: 150, bsl: 90, logs: 80, analysis: 120}
+
+  # Открытая модель для кода, дообученная на SQL, скриптах и встроенном языке 1С.
+  # Работает на отдельном GPU (37 152 ₽/мес — половина стоимости двух GPU из урока 2.3).
+  code-local:
+    scores: {qa: 0.55, writing: 0.40, code: 0.91, bsl: 0.80, logs: 0.84, analysis: 0.45}
+    languages: {ru: 0.70, en: 0.93}   # русский текст слабее: ответ-код хорош, пояснения — хуже
+    modalities: [text]
+    json_mode: true                   # ограниченное декодирование на собственном сервере
+    reasoning_level: 1
+    max_context: 32000
+    max_output: 4096
+    personal_data_allowed: true
+    chars_per_token: 2.8
+    price: {input_per_mtok: 150, output_per_mtok: 300}
+    evaluated_at: "2026-11-16"
+    samples: {qa: 40, writing: 30, code: 150, bsl: 90, logs: 80, analysis: 40}
