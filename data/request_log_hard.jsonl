@@ -1,0 +1,97 @@
+{"request_id": "hard-001", "department": "store_ops", "text": "Где график работы магазина №2418?", "category": "simple", "intent": "reference"}
+{"request_id": "hard-002", "department": "hr", "text": "Сколько отпускных мне положено за 14 дней при окладе 80000 ₽?", "category": "medium", "intent": "calculation"}
+{"request_id": "hard-003", "department": "category_mgmt", "text": "Почему упали продажи молока в ЦФО?", "category": "complex", "intent": "analytics"}
+{"request_id": "hard-004", "department": "store_ops", "text": "Кто директор магазина №531?", "category": "simple", "intent": "reference"}
+{"request_id": "hard-005", "department": "hr", "text": "Рассчитай доплату за ночные часы: 48 часов при ставке 465 ₽/ч", "category": "medium", "intent": "calculation"}
+{"request_id": "hard-006", "department": "it", "text": "Почему упал прод?", "category": "complex", "intent": "incident"}
+{"request_id": "hard-007", "department": "store_ops", "text": "Телефон службы поддержки", "category": "simple", "intent": "reference"}
+{"request_id": "hard-008", "department": "store_ops", "text": "Составь краткое резюме регламента по приёмке товара", "category": "medium", "intent": "summary"}
+{"request_id": "hard-009", "department": "finance", "text": "Стоит ли продлевать аренду в Тюмени?", "category": "complex", "intent": "decision"}
+{"request_id": "hard-010", "department": "store_ops", "text": "Как открыть смену на кассе?", "category": "simple", "intent": "procedure"}
+{"request_id": "hard-011", "department": "store_ops", "text": "Составь краткое резюме регламента по списанию просроченной молочной продукции", "category": "medium", "intent": "summary"}
+{"request_id": "hard-012", "department": "legal", "text": "Чем наш штраф отличается от штрафа Заречья?", "category": "complex", "intent": "document"}
+{"request_id": "hard-013", "department": "it", "text": "Как переустановить ОС на кассе?", "category": "simple", "intent": "procedure"}
+{"request_id": "hard-014", "department": "store_ops", "text": "Какой порядок возврата товара без чека и какие исключения для алкогольной продукции?", "category": "medium", "intent": "procedure"}
+{"request_id": "hard-015", "department": "category_mgmt", "text": "Почему просела СТМ в Сибири?", "category": "complex", "intent": "analytics"}
+{"request_id": "hard-016", "department": "logistics", "text": "Где лежит регламент по инвентаризации?", "category": "simple", "intent": "reference"}
+{"request_id": "hard-017", "department": "store_ops", "text": "Какой порядок списания просроченной молочки и какие акты нужно оформить?", "category": "medium", "intent": "procedure"}
+{"request_id": "hard-018", "department": "category_mgmt", "text": "Почему выросли списания по молочке в апреле?", "category": "complex", "intent": "analytics"}
+{"request_id": "hard-019", "department": "it", "text": "Какой статус заявки ИТ-80985?", "category": "simple", "intent": "reference"}
+{"request_id": "hard-020", "department": "finance", "text": "Как списать ОС с баланса магазина и какие документы подписывает директор?", "category": "medium", "intent": "procedure"}
+{"request_id": "hard-021", "department": "finance", "text": "Куда делась маржа по категории чая?", "category": "complex", "intent": "analytics"}
+{"request_id": "hard-022", "department": "hr", "text": "Как оформить отпуск?", "category": "simple", "intent": "procedure"}
+{"request_id": "hard-023", "department": "logistics", "text": "Посчитай, сколько паллет нужно на заказ 1200 коробок по 24 коробки на паллету с запасом 10%", "category": "medium", "intent": "calculation"}
+{"request_id": "hard-024", "department": "finance", "text": "Как рост закупочных цен ударит по марже?", "category": "complex", "intent": "analytics"}
+{"request_id": "hard-025", "department": "hr", "text": "Когда выплачивают аванс?", "category": "simple", "intent": "reference"}
+{"request_id": "hard-026", "department": "finance", "text": "Сколько дней отсрочки у поставщика «Заречье-Агро» и какой штраф за просрочку оплаты?", "category": "medium", "intent": "reference"}
+{"request_id": "hard-027", "department": "store_ops", "text": "Почему растёт недостача в магазинах у дома?", "category": "complex", "intent": "analytics"}
+{"request_id": "hard-028", "department": "hr", "text": "Куда сдавать анализы для медицинской книжки?", "category": "simple", "intent": "reference"}
+{"request_id": "hard-029", "department": "store_ops", "text": "Составь памятку для нового кассира по работе с возвратами", "category": "medium", "intent": "summary"}
+{"request_id": "hard-030", "department": "finance", "text": "Стоит ли открывать магазин в Омске?", "category": "complex", "intent": "decision"}
+{"request_id": "hard-031", "department": "hr", "text": "Как заказать справку 2-НДФЛ?", "category": "simple", "intent": "procedure"}
+{"request_id": "hard-032", "department": "category_mgmt", "text": "Перескажи условия акции «Неделя скидок» для магазинов у дома", "category": "medium", "intent": "summary"}
+{"request_id": "hard-033", "department": "category_mgmt", "text": "Почему упали продажи после смены планограммы?", "category": "complex", "intent": "analytics"}
+{"request_id": "hard-034", "department": "it", "text": "Как сбросить пароль от Навигатора?", "category": "simple", "intent": "procedure"}
+{"request_id": "hard-035", "department": "category_mgmt", "text": "Сравни условия акции «Неделя скидок» для магазинов формата у дома и супермаркетов", "category": "medium", "intent": "comparison"}
+{"request_id": "hard-036", "department": "category_mgmt", "text": "Почему вырос отток покупателей в ЦФО?", "category": "complex", "intent": "analytics"}
+{"request_id": "hard-037", "department": "hr", "text": "Где найти шаблон заявки на командировку?", "category": "simple", "intent": "reference"}
+{"request_id": "hard-038", "department": "category_mgmt", "text": "Рассчитай наценку на СТМ при закупке за 84 ₽ и розничной цене 129 ₽", "category": "medium", "intent": "calculation"}
+{"request_id": "hard-039", "department": "it", "text": "Почему касса падает по вечерам?", "category": "complex", "intent": "incident"}
+{"request_id": "hard-040", "department": "logistics", "text": "Адрес распределительного центра в Подольске", "category": "simple", "intent": "reference"}
+{"request_id": "hard-041", "department": "logistics", "text": "Сколько стоит доставка 3 паллет из Подольска в Тверь по действующему тарифу?", "category": "medium", "intent": "calculation"}
+{"request_id": "hard-042", "department": "it", "text": "Что не так с ТЗ на редизайн кассовой зоны?", "category": "complex", "intent": "document"}
+{"request_id": "hard-043", "department": "logistics", "text": "Какой график работы у склада в Казани?", "category": "simple", "intent": "reference"}
+{"request_id": "hard-044", "department": "hr", "text": "Какие документы нужны для оформления командировки в Казань и сколько дней на согласование?", "category": "medium", "intent": "procedure"}
+{"request_id": "hard-045", "department": "finance", "text": "Почему не сходится остаток ОС с бухгалтерией?", "category": "complex", "intent": "analytics"}
+{"request_id": "hard-046", "department": "category_mgmt", "text": "Что такое СТМ?", "category": "simple", "intent": "reference"}
+{"request_id": "hard-047", "department": "logistics", "text": "Составь черновик письма поставщику о переносе поставки на два дня", "category": "medium", "intent": "drafting"}
+{"request_id": "hard-048", "department": "category_mgmt", "text": "Стоит ли менять поставщика молока?", "category": "complex", "intent": "decision"}
+{"request_id": "hard-049", "department": "category_mgmt", "text": "Что такое планограмма?", "category": "simple", "intent": "reference"}
+{"request_id": "hard-050", "department": "it", "text": "Подготовь краткую выжимку из ТЗ на обновление кассового ПО", "category": "medium", "intent": "summary"}
+{"request_id": "hard-051", "department": "category_mgmt", "text": "Чем объясняется провал акции в Уральском регионе?", "category": "complex", "intent": "analytics"}
+{"request_id": "hard-052", "department": "category_mgmt", "text": "Как расшифровывается ЦФО?", "category": "simple", "intent": "reference"}
+{"request_id": "hard-053", "department": "store_ops", "text": "Какие шаги нужно сделать при обнаружении недостачи на кассе и кому сообщить?", "category": "medium", "intent": "procedure"}
+{"request_id": "hard-054", "department": "legal", "text": "Проанализируй договор поставки №1789 с ООО «Волжские молочные продукты» и выдели риски по штрафам и срокам оплаты", "category": "complex", "intent": "document"}
+{"request_id": "hard-055", "department": "store_ops", "text": "Как создать заявку на ремонт холодильной витрины?", "category": "simple", "intent": "procedure"}
+{"request_id": "hard-056", "department": "finance", "text": "Посчитай среднюю выручку магазина за неделю по пяти дням: 412, 398, 455, 430, 521 тыс. ₽", "category": "medium", "intent": "calculation"}
+{"request_id": "hard-057", "department": "legal", "text": "Найди противоречия между допсоглашением №2 и основным договором с ООО «Заречье-Агро»", "category": "complex", "intent": "document"}
+{"request_id": "hard-058", "department": "logistics", "text": "Где посмотреть остатки по артикулу 458812?", "category": "simple", "intent": "reference"}
+{"request_id": "hard-059", "department": "hr", "text": "Сколько рабочих дней в ноябре 2026 года и сколько из них у сменного графика 2/2?", "category": "medium", "intent": "calculation"}
+{"request_id": "hard-060", "department": "legal", "text": "Сопоставь условия трёх поставщиков (Северный хлеб и ещё два) по срокам оплаты и отсрочке и предложи позицию для переговоров", "category": "complex", "intent": "document"}
+{"request_id": "hard-061", "department": "store_ops", "text": "Как распечатать ценники для акции?", "category": "simple", "intent": "procedure"}
+{"request_id": "hard-062", "department": "it", "text": "Объясни, чем отличается ТЗ от технического задания на поставку и в каком случае нужно каждое", "category": "medium", "intent": "explanation"}
+{"request_id": "hard-063", "department": "category_mgmt", "text": "Оцени, как изменение планограммы в 120 магазинах СТМ повлияло на выручку категории и маржу, и предложи, что откатить", "category": "complex", "intent": "analytics"}
+{"request_id": "hard-064", "department": "hr", "text": "Подскажите, пожалуйста, как мне оформить отпуск, если я ещё не отработал шесть месяцев", "category": "simple", "intent": "procedure"}
+{"request_id": "hard-065", "department": "finance", "text": "Какой срок хранения кассовых документов и где их архивировать?", "category": "medium", "intent": "reference"}
+{"request_id": "hard-066", "department": "logistics", "text": "Разберись, почему в трёх РЦ одновременно выросло время приёмки машин, и предложи план, что менять в расписании окон", "category": "complex", "intent": "analytics"}
+{"request_id": "hard-067", "department": "store_ops", "text": "Добрый день! Подскажите, пожалуйста, где в Навигаторе найти график работы нашего магазина на следующую неделю и кто его утверждает", "category": "simple", "intent": "reference"}
+{"request_id": "hard-068", "department": "store_ops", "text": "Составь чек-лист подготовки магазина к инвентаризации", "category": "medium", "intent": "summary"}
+{"request_id": "hard-069", "department": "logistics", "text": "Спрогнозируй спрос на молочную группу в декабре с учётом акций и погоды и предложи страховой запас по РЦ", "category": "complex", "intent": "analytics"}
+{"request_id": "hard-070", "department": "hr", "text": "Здравствуйте, не могли бы вы напомнить, как мне заказать справку с места работы для банка, мне нужна на этой неделе", "category": "simple", "intent": "procedure"}
+{"request_id": "hard-071", "department": "finance", "text": "Рассчитай ежемесячный платёж по аренде оборудования 540000 ₽ на 18 месяцев при ставке 14%", "category": "medium", "intent": "calculation"}
+{"request_id": "hard-072", "department": "finance", "text": "Сравни экономику двух форматов магазина в малых городах и обоснуй, какой открывать в первую очередь", "category": "complex", "intent": "decision"}
+{"request_id": "hard-073", "department": "store_ops", "text": "Скажите, пожалуйста, куда мне обратиться, если на кассе перестал печататься чек и никто из смены не знает, что делать", "category": "simple", "intent": "procedure"}
+{"request_id": "hard-074", "department": "hr", "text": "Переведи на понятный язык приказ о новом порядке обработки возвратов", "category": "medium", "intent": "summary"}
+{"request_id": "hard-075", "department": "store_ops", "text": "У нас выросли потери на кассах в трёх регионах при том, что персонал не менялся, — какие могут быть причины и как их проверить", "category": "complex", "intent": "analytics"}
+{"request_id": "hard-076", "department": "finance", "text": "Добрый день, подскажите, в какие часы работает горячая линия бухгалтерии и можно ли туда звонить с мобильного", "category": "simple", "intent": "reference"}
+{"request_id": "hard-077", "department": "category_mgmt", "text": "Какие поставщики молочной продукции есть в Ярославской области и какие у них сроки поставки?", "category": "medium", "intent": "reference"}
+{"request_id": "hard-078", "department": "it", "text": "Почему после обновления кассового ПО чеки с акционным товаром иногда печатаются дважды, а в логах ошибок пусто?", "category": "complex", "intent": "incident"}
+{"request_id": "hard-079", "department": "hr", "text": "Спасибо", "category": "simple", "intent": "smalltalk"}
+{"request_id": "hard-080", "department": "hr", "text": "Рассчитай премию директора магазина при выполнении плана на 104% по таблице мотивации", "category": "medium", "intent": "calculation"}
+{"request_id": "hard-081", "department": "legal", "text": "Где риск в допсоглашении, если срок оплаты 45 дней, а штраф начисляется с 30-го?", "category": "complex", "intent": "document"}
+{"request_id": "hard-082", "department": "store_ops", "text": "Привет", "category": "simple", "intent": "smalltalk"}
+{"request_id": "hard-083", "department": "store_ops", "text": "Составь краткий отчёт о выручке магазина №1042 за октябрь по приложенным данным", "category": "medium", "intent": "summary"}
+{"request_id": "hard-084", "department": "category_mgmt", "text": "Как поведут себя продажи СТМ, если конкурент в ЦФО снизит цены на 7%?", "category": "complex", "intent": "analytics"}
+{"request_id": "hard-085", "department": "hr", "text": "Как тебя зовут?", "category": "simple", "intent": "smalltalk"}
+{"request_id": "hard-086", "department": "store_ops", "text": "Сколько ценников нужно распечатать на акцию, если в ней 86 позиций и по 2 места выкладки", "category": "medium", "intent": "calculation"}
+{"request_id": "hard-087", "department": "logistics", "text": "Почему у одного РЦ списания вдвое выше, чем у соседних, при тех же поставщиках?", "category": "complex", "intent": "analytics"}
+{"request_id": "hard-088", "department": "category_mgmt", "text": "Когда обновляется прайс-лист поставщика?", "category": "simple", "intent": "reference"}
+{"request_id": "hard-089", "department": "logistics", "text": "Опиши по шагам, как оформить возврат поставщику бракованной партии", "category": "medium", "intent": "procedure"}
+{"request_id": "hard-090", "department": "logistics", "text": "Стоит ли переносить склад из Тулы в Калугу?", "category": "complex", "intent": "decision"}
+{"request_id": "hard-091", "department": "finance", "text": "Как внести ОС в инвентарную опись магазина?", "category": "simple", "intent": "procedure"}
+{"request_id": "hard-092", "department": "logistics", "text": "Какой номер телефона у охраны РЦ?", "category": "simple", "intent": "reference"}
+{"request_id": "hard-093", "department": "logistics", "text": "Как заказать пропуск на склад для водителя?", "category": "simple", "intent": "procedure"}
+{"request_id": "hard-094", "department": "store_ops", "text": "Где скачать форму акта списания?", "category": "simple", "intent": "reference"}
+{"request_id": "hard-095", "department": "store_ops", "text": "Как поменять смену с коллегой?", "category": "simple", "intent": "procedure"}
+{"request_id": "hard-096", "department": "hr", "text": "Как называется приказ об охране труда?", "category": "simple", "intent": "reference"}
+{"request_id": "hard-097", "department": "store_ops", "text": "Подскажите, где в Навигаторе лежит актуальный регламент по приёмке товара, а то в почте их несколько и непонятно, какой действует", "category": "simple", "intent": "reference"}
