@@ -31,6 +31,7 @@ class RouteRequest:
     request_id: str = ""
     department: str = ""
     attachments: int = 0   # число вложений (c05 lesson 3.1); без вложений — 0
+    user_id: str = ""      # псевдоним сотрудника или интеграции (c05 lesson 3.4); не имя и не табельный номер
 
 
 @dataclass(frozen=True)
