@@ -110,6 +110,21 @@ _async_client: httpx.AsyncClient | None = None
 #   6. result.reason уже содержит retried:<модель>:<n>; GET /metrics/routing: добавьте RETRY_STATS.snapshot() и
 #      снимки бюджетов (budget.snapshot() по моделям).
 
+# TODO (c05 lesson 6.3): режимы работы (app/routing/modes.py): normal / degraded / emergency.
+#   1. На весь процесс: MODES = ModeController(). Раз в 10 секунд фоновая задача собирает ModeSignals из окон: доля
+#      запасных (FALLBACK_STATS, урок 6.1), доля собственных 503, latency_ratio (окно защиты задержки, урок 4.4),
+#      retry_denied (RETRY_BUDGETS, урок 6.2), состояние бюджета (урок 3.4), dependencies_down (проверка векторного
+#      поиска и кадровой системы) -> MODES.evaluate(signals).
+#   2. После выбора пути (урок 4.1) и до вызова модели: mode_decision = apply_mode(decision, MODES.mode, tier, path=path,
+#      feature=<"async_report" / "photo_recognition" / None>, unhealthy_models=<модели с заменой от защиты задержки>).
+#      ACTION_QUEUE -> ответ 202 и очередь (как асинхронный путь); ACTION_REFUSE -> 503 с notice; ACTION_SERVE -> дальше
+#      по mode_decision.retrieval, max_top_k, use_cache, max_output_tokens. notice — в начало ответа и событием status.
+#   3. Ответ: заголовок "X-Mode": <режим>. Режим emergency/degraded без ручного включения — тревога дежурному.
+#   4. Инструмент не ответил: source_unavailable(tool, last_success=<время последнего успешного чтения>, now=...) вместо
+#      «молчаливого» поиска по документам. Режим всего сервиса из-за одной системы НЕ переключается.
+#   5. GET /metrics/mode -> MODES.snapshot(); POST /admin/mode {mode, ttl_s} -> MODES.override(..., by=<кто вызвал>) только
+#      для роли дежурного инженера; DELETE /admin/mode -> MODES.clear_override(...).
+
 # RAG retriever — stub from M2 L2; full async implementation in Course 2.
 _retriever = RAGRetriever(index=[])
 
