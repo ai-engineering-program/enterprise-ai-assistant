@@ -125,6 +125,24 @@ _async_client: httpx.AsyncClient | None = None
 #   5. GET /metrics/mode -> MODES.snapshot(); POST /admin/mode {mode, ttl_s} -> MODES.override(..., by=<кто вызвал>) только
 #      для роли дежурного инженера; DELETE /admin/mode -> MODES.clear_override(...).
 
+# TODO (c05 lesson 6.4): защита от каскадных сбоев через маршрутизацию (app/routing/cascade_guard.py).
+#   1. На весь процесс: CAPACITIES = make_capacities() (ёмкость и квота перенаправления по моделям и пулам small-local),
+#      BREAKERS = {модель: RouteBreaker(модель) для моделей из fallbacks.yaml}. Вызов цепочки: вместо
+#      call_with_retries_and_fallback(...) — call_with_cascade_guard(chain, RetryingCaller(...), capacities=CAPACITIES,
+#      breakers=BREAKERS, linger_s={"strong-default": <остаток генерации>, ...}, <остальное как в 6.1 и 6.2>).
+#   2. Отмена (долг №5): при обрыве клиента (request.is_disconnected, код 499) и при таймауте вызова отправляйте отмену
+#      провайдеру в фоне. Для «Тензорлайна» достаточно закрыть соединение; для «Невского шлюза» нужен явный вызов отмены
+#      по X-Request-Id (протокол проверки — в тексте 3 урока). Пока отмена не подтверждена, linger_s у модели > 0.
+#   3. LLM-уровень каскада (урок 5.3): CAPACITIES[POOL_ROUTER_LLM].try_acquire() — нет слота: пропустить уровень (сбой
+#      уровня = «передал дальше»), не ждать. Распознавание текста — CAPACITIES[POOL_OCR]. Ответы малой — POOL_ANSWERS.
+#   4. Возврат к восстановившейся модели — через RampController (10% -> 25% -> 50% -> 100%), здоровье ступеней берите
+#      из результатов вызовов (report) и из пробного запроса раз в 5 секунд; advance() раз в секунду фоновой задачей.
+#   5. Перед вызовом модели: tier в shed_tiers(CAPACITIES[модель].utilization) -> отказ/очередь по правилам урока 6.3
+#      (честный отказ 503 + Retry-After: 30, а не ожидание). Очередь после аварийного режима разбирайте только в свободные
+#      слоты (занятость ниже 50%) и с низким приоритетом: это второй пик нагрузки.
+#   6. GET /metrics/cascade: снимки CAPACITIES и BREAKERS. Тревоги: предохранитель открыт > 2 мин; перебрасываемый трафик
+#      упёрся в квоту > 1 мин; «зомби»-слотов больше 1 на модель.
+
 # RAG retriever — stub from M2 L2; full async implementation in Course 2.
 _retriever = RAGRetriever(index=[])
 
