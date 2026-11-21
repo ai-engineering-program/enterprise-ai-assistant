@@ -37,6 +37,7 @@ class RouteRequest:
     department: str = ""
     attachments: int = 0   # число вложений (c05 lesson 3.1); без вложений — 0
     user_id: str = ""      # псевдоним сотрудника или интеграции (c05 lesson 3.4); не имя и не табельный номер
+    dialog_id: str = ""    # идентификатор диалога (c05 lesson 7.2): единица случайности для экспериментов; без диалога — пустая строка
 
 
 @dataclass(frozen=True)

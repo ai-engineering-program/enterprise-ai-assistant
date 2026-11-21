@@ -1,0 +1,26 @@
+# Эксперименты маршрутизации (урок 7.2). Читает app/routing/experiments.py (файл в UTF-8).
+# Правила:
+#   - у каждого эксперимента своя соль (salt): общая соль даёт коррелированные назначения;
+#   - одна версия модели — один идентификатор: новую версию провайдера заводим как отдельную модель (mid-domestic-v2),
+#     а не подменяем прежнюю под тем же именем;
+#   - руководство (executive) и юристы (legal) исключены всегда, убрать их из exclude_tiers нельзя;
+#   - доля исследования (kind: exploration) не больше 2%;
+#   - у запроса работает первый подходящий эксперимент, поэтому порядок в файле важен.
+# Ступени канареечного выпуска: 0.01 -> 0.05 -> 0.25 -> 0.50 -> 1.0 (CANARY_STAGES); решение о переходе принимает
+# человек по ExperimentStats.decide(), долю меняют правкой share.
+version: 1
+
+experiments:
+  regulation_cell_small:
+    description: "Ячейка «регламент + справка» среднего класса: mid-domestic -> small-local (переоценка урока 7.1)"
+    kind: canary
+    unit: dialog                # весь диалог идёт на одной модели; единица анализа — диалог, а не запрос
+    salt: "regulation-cell-small-2027-04"
+    control_model: mid-domestic
+    treatment_model: small-local
+    share: 0.01                 # ступень 1: только техническая проверка; дальше 0.05, 0.25, 0.50, 1.0
+    status: running
+    scope:
+      request_classes: [medium]
+      intents: [procedure, reference]
+    # exclude_tiers: [batch]   # необязательно: уровни, которые исключаются дополнительно к executive и legal
