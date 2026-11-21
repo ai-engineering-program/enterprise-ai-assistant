@@ -143,6 +143,19 @@ _async_client: httpx.AsyncClient | None = None
 #   6. GET /metrics/cascade: снимки CAPACITIES и BREAKERS. Тревоги: предохранитель открыт > 2 мин; перебрасываемый трафик
 #      упёрся в квоту > 1 мин; «зомби»-слотов больше 1 на модель.
 
+# TODO (c05 lesson 7.1): обратная связь и перекалибровка порогов (app/routing/feedback.py, app/routing/recalibrate.py).
+#   1. На весь процесс: LEDGER = FeedbackLedger(), COLLECTOR = FeedbackCollector(LEDGER, ReformulationDetector(<локальный
+#      кодировщик из классификатора>), time.time). После выбора маршрута: COLLECTOR.on_request(user_id, request_id, текст,
+#      model=<кто ответил>, request_class=..., intent=...). Текст запроса в журнал обратной связи не пишется (152-ФЗ).
+#   2. POST /feedback {request_id, signal}: только 👍/👎 из интерфейса -> COLLECTOR.on_signal(...). Эскалацию («Ответить
+#      точнее»), обращение к человеку, брошенный чат (урок 4.3) и копирование ответа присылают те же вызовом on_signal.
+#   3. GET /metrics/feedback: LEDGER.stats(...) по маршрутам и LEDGER.degraded_keys(<базовые доли>). Тревога: маршрут
+#      хуже базовой линии на 2 п.п. при >= 200 ответов; охват явной оценки (explicit_share) упал вдвое.
+#   4. Недельное задание (понедельник 07:00 МСК, вне кода запроса): накопленная контрольная выборка 4 недель (только метки,
+#      проверенные человеком) -> propose_thresholds(..., shadow_actions=<вердикты теневого прогона из урока 3.2>,
+#      degraded_models=<модели из degraded_keys>) -> Proposal в очередь утверждения. Применяет только ThresholdStore.apply()
+#      после approve() Марии Воронцовой; изменения - вне «ядра» недели (вторник-четверг 10:00-16:00); откат - rollback().
+
 # RAG retriever — stub from M2 L2; full async implementation in Course 2.
 _retriever = RAGRetriever(index=[])
 
