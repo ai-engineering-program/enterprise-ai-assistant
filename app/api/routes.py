@@ -30,6 +30,16 @@ _async_client: httpx.AsyncClient | None = None
 # TODO (c05 lesson 4.1): импортировать select_path из app.routing.paths, а run_pipeline, PipelineResult
 # из app.routing.fast_path (если _router из урока 1.4 ещё не создан — создайте его, см. TODO выше).
 
+# TODO (c05 lesson 4.2): измерение задержек по путям и моделям (app/routing/latency_metrics.py).
+#   1. Создайте рекордер на весь процесс: LATENCY_RECORDER = LatencyRecorder() (импорт из app.routing.latency_metrics).
+#   2. Подключите промежуточный слой в app/main.py, сразу после app.include_router(...):
+#        app.add_middleware(LatencyMiddleware, recorder=LATENCY_RECORDER)
+#      Он берёт метки из заголовков ответа, поэтому /query должен возвращать X-Path (урок 4.1),
+#      X-Model (decision.model) и X-Request-Class (decision.request_class или "unknown").
+#   3. Добавьте GET /metrics/latency: LATENCY_RECORDER.summary(group_by=("path", "model")) в виде списка
+#      объектов {"path", "model", "count", "ttft", "total", "reliable"}; ключи-кортежи в JSON не годятся.
+#      В реальной системе вместо этого экспортируйте гистограммы в Prometheus или VictoriaMetrics.
+
 # RAG retriever — stub from M2 L2; full async implementation in Course 2.
 _retriever = RAGRetriever(index=[])
 
@@ -89,6 +99,11 @@ async def query(request: QueryRequest) -> JSONResponse:
         #   - ASYNC: ответить 202 и task_id, как /ingest ниже (очередь задач — следующие уроки);
         #   - SLOW: оставить текущий код ниже; добавить в ответ заголовок "X-Path": "slow".
         # Ответ на неизвестный класс (passthrough) остаётся медленным путём, существующие тесты не меняются.
+
+        # TODO (c05 lesson 4.2): добавить в каждый ответ /query заголовки для промежуточного слоя задержек:
+        #   "X-Model": decision.model, "X-Request-Class": decision.request_class or "unknown".
+        #   Для потокового ответа медленного пути промежуточный слой сам отличит время до первого токена
+        #   от полного времени; считать задержку внутри обработчика не нужно.
 
         # Step 1: parallel retrieval — both sources run concurrently
         primary_docs, metadata = await asyncio.wait_for(
