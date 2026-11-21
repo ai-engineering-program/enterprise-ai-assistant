@@ -156,6 +156,22 @@ _async_client: httpx.AsyncClient | None = None
 #      degraded_models=<модели из degraded_keys>) -> Proposal в очередь утверждения. Применяет только ThresholdStore.apply()
 #      после approve() Марии Воронцовой; изменения - вне «ядра» недели (вторник-четверг 10:00-16:00); откат - rollback().
 
+# TODO (c05 lesson 7.4): финальное подключение слоя маршрутизации к /query (app/routing/pipeline.py).
+#   Все предыдущие TODO этого файла (1.4-7.1) сводятся к одной сборке; отдельные вызовы Router(), ToolRouter(...) и
+#   т.д. в обработчике больше не нужны.
+#   1. При старте приложения (lifespan): config = RoutingConfig(levels=<правила, классификатор, LLM-уровень>, intent_of=...,
+#      personal_data_of=..., matrix=load_matrix(), book=load_policies(), profiles=load_profiles(),
+#      fallbacks=load_fallbacks(), experiments=load_experiments(), ledger=<BudgetLedger>, dynamic=<DynamicRouter>);
+#      STACK = build_stack(config); RUNTIME = make_runtime(("small-local", "mid-domestic", "strong-default")).
+#      Раз в 10 секунд фоновая задача вызывает DYNAMIC.update() и обновляет STACK.policy.profiles (урок 7.3).
+#   2. В POST /query: MODE = MODE_CONTROLLER.mode; result = serve(STACK, config, RUNTIME, RouteRequest(...), call,
+#      mode=MODE, remaining_s=deadline.remaining). Клиент модели call(model, timeout_s) — единственное место, где
+#      приложение обращается к провайдерам; SDK создаётся с max_retries=0 (урок 6.2).
+#   3. Ответ строится по result.status: ok / template -> 200; queued -> 202 + result.notice; refused -> 503 + Retry-After: 30
+#      (бюджет — 429/403 по политике). Заголовки берите из result.headers (X-Model — кто реально ответил).
+#   4. Журнал одной строкой на запрос: request_id, tier, класс, X-Path, X-Mode, result.model, result.reason, время по стадиям.
+#      Текст запроса, ответа и user_id в журнал не пишутся (152-ФЗ). Метрики и тревоги — по списку в app/routing/README.md.
+
 # RAG retriever — stub from M2 L2; full async implementation in Course 2.
 _retriever = RAGRetriever(index=[])
 
