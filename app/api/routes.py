@@ -27,6 +27,9 @@ _async_client: httpx.AsyncClient | None = None
 # CostCalculator, DEFAULT_PRICES из app.routing.cost и DEFAULT_MODEL из app.routing.router,
 # создать калькулятор уровня модуля: _cost_calculator = CostCalculator(DEFAULT_PRICES)
 
+# TODO (c05 lesson 4.1): импортировать select_path из app.routing.paths, а run_pipeline, PipelineResult
+# из app.routing.fast_path (если _router из урока 1.4 ещё не создан — создайте его, см. TODO выше).
+
 # RAG retriever — stub from M2 L2; full async implementation in Course 2.
 _retriever = RAGRetriever(index=[])
 
@@ -76,6 +79,16 @@ async def query(request: QueryRequest) -> JSONResponse:
         #   decision = route_safely(_router, RouteRequest(text=request.text))
         # Пока решение только вычисляется (passthrough) и не влияет на ответ.
         # Модуль 5 курса 5: использовать decision.model при вызове LLM.
+
+        # TODO (c05 lesson 4.1): выбрать путь обработки сразу после решения маршрутизатора:
+        #   route_request = RouteRequest(text=request.text)
+        #   path_decision = select_path(route_request, decision)
+        #   - если path_decision.template не None — вернуть JSONResponse с этим ответом БЕЗ поиска и вызова модели;
+        #   - FAST: не вызывать _retrieve_primary / _retrieve_metadata, использовать run_pipeline(...)
+        #     с заглушкой генерации (пока нет настоящей LLM) и заголовком "X-Path": path_decision.path;
+        #   - ASYNC: ответить 202 и task_id, как /ingest ниже (очередь задач — следующие уроки);
+        #   - SLOW: оставить текущий код ниже; добавить в ответ заголовок "X-Path": "slow".
+        # Ответ на неизвестный класс (passthrough) остаётся медленным путём, существующие тесты не меняются.
 
         # Step 1: parallel retrieval — both sources run concurrently
         primary_docs, metadata = await asyncio.wait_for(
