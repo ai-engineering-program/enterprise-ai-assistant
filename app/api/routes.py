@@ -30,6 +30,16 @@ _async_client: httpx.AsyncClient | None = None
 # TODO (c05 lesson 4.1): импортировать select_path из app.routing.paths, а run_pipeline, PipelineResult
 # из app.routing.fast_path (если _router из урока 1.4 ещё не создан — создайте его, см. TODO выше).
 
+# TODO (c05 lesson 5.1): выбор инструмента (app/routing/tools.py, app/routing/tool_guard.py).
+#   1. Импортируйте ToolRouter, ToolCall, authorize_call, on_tool_failure и оберните маршрутизатор:
+#      _router = ToolRouter(Router(), intent_of=lambda text: _classifier.predict(text).intent)
+#      (обученный классификатор из урока 3.3; пока его нет — intent_of=lambda text: None: безопасный набор).
+#   2. decision, selection = _router.route_with_tools(RouteRequest(text=..., user_id=...)); tool попадает в
+#      decision.tool, а selection.allowed — единственный набор, который можно описать модели.
+#   3. Любой вызов, который предложила модель, проходит authorize_call до обращения к системе-источнику.
+#   4. Выбор инструмента идёт РАНЬШЕ выбора пути (урок 4.1): запрос к кадровой системе или Jira не нуждается
+#      в поиске по базе знаний. Согласование путей с инструментами — урок 5.3 (каскад).
+
 # TODO (c05 lesson 4.2): измерение задержек по путям и моделям (app/routing/latency_metrics.py).
 #   1. Создайте рекордер на весь процесс: LATENCY_RECORDER = LatencyRecorder() (импорт из app.routing.latency_metrics).
 #   2. Подключите промежуточный слой в app/main.py, сразу после app.include_router(...):
