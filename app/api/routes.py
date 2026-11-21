@@ -81,6 +81,21 @@ _async_client: httpx.AsyncClient | None = None
 #      и HedgeBudget.allow_hedge() — запустите вызов к замене, возьмите первый ответ и отмените второй вызов.
 #   7. GET /metrics/guard: по каждой модели count, p50, p95, timeout_share окна, in_flight, waiting.
 
+# TODO (c05 lesson 6.1): запасные модели при отказе провайдера (app/routing/fallback.py, fallbacks.yaml).
+#   1. На весь процесс: FALLBACKS = load_fallbacks(); FALLBACK_STATS = FallbackStats(). Единственный источник цепочек:
+#      словарь замен защиты задержки (ALTERNATIVES из урока 4.4) собирайте из FALLBACKS, а не пишите второй раз.
+#   2. Маршрутизатор при сбое возвращает безопасную модель: route_safely(_router, request, safe_model=SAFE_MODEL).
+#   3. Вызов модели оберните в call_with_fallback(FALLBACKS.chain_for(decision.model), call, admit=make_admit(
+#      policy_router, route_request, decision), relaxable=RELAXABLE if <у уровня allow_relax> else (),
+#      remaining_s=deadline.remaining, specs=..., input_chars=..., output_tokens=...). call(model, timeout_s) — ваш
+#      клиент модели: таймаут вызова берите из аргумента, а не из константы LLM_TIMEOUT.
+#   4. Результат: result.ok -> ответ; result.degraded -> заголовки "X-Model": result.model, "X-Fallback-From": основная,
+#      DEGRADED_NOTICE в начало ответа, reason решения += ";" + result.reason; FALLBACK_STATS.record(result).
+#   5. Не ok: stop_code -> честный отказ (503 или 400 по смыслу кода); иначе действие exhausted_action(
+#      result.exhausted_codes, FALLBACKS.exhausted): ocr_local, queue_async (ответ 202 — как асинхронный путь урока 4.1)
+#      или honest_refusal. Коды auth и insufficient_balance — сразу тревога дежурному.
+#   6. GET /metrics/routing: добавьте FALLBACK_STATS.snapshot().
+
 # RAG retriever — stub from M2 L2; full async implementation in Course 2.
 _retriever = RAGRetriever(index=[])
 

@@ -6,6 +6,7 @@ from dataclasses import dataclass
 
 __all__ = [
     "DEFAULT_MODEL",
+    "SAFE_MODEL",
     "PASSTHROUGH_REASON",
     "ROUTER_ERROR_REASON",
     "RouteRequest",
@@ -18,6 +19,10 @@ logger = logging.getLogger(__name__)
 
 # Единственная модель, на которую сегодня уходит весь трафик «Навигатора».
 DEFAULT_MODEL = "strong-default"
+
+# Модель на случай сбоя самого маршрутизатора (c05 lesson 6.1): своя, дешёвая, с допуском к ПДн.
+# Класс запроса при сбое неизвестен, но 70% запросов простые, а «лишнее» отправлять за границу нельзя.
+SAFE_MODEL = "small-local"
 
 PASSTHROUGH_REASON = "passthrough"
 ROUTER_ERROR_REASON = "router_error"
@@ -59,9 +64,13 @@ class Router:
         ...
 
 
-def route_safely(router: Router, request: RouteRequest) -> RouteDecision:
+def route_safely(router: Router, request: RouteRequest, safe_model: str | None = None) -> RouteDecision:
     # TODO: вызвать router.route(request) и вернуть результат
     # TODO: при ЛЮБОМ исключении (Exception) не пробрасывать его дальше:
     #       записать logger.exception(...) и вернуть RouteDecision(model=DEFAULT_MODEL,
     #       reason=ROUTER_ERROR_REASON) — сломанный маршрутизатор не должен ронять /query
+    # TODO (c05 lesson 6.1): параметр safe_model. None — поведение выше (strong-default, reason=ROUTER_ERROR_REASON),
+    #       чтобы не менять тесты урока 1.4. Задан (например, SAFE_MODEL) — модель решения = safe_model, а
+    #       reason = ROUTER_ERROR_REASON + ";safe_model:" + safe_model. В приложении (app/api/routes.py) передавайте
+    #       SAFE_MODEL: самый дорогой путь и отправка ПДн за границу при поломке маршрутизатора недопустимы
     ...
