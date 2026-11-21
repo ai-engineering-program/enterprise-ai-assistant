@@ -1,0 +1,58 @@
+# Политики маршрутизации по уровням обслуживания (урок 5.4). Читает app/routing/objectives.py (файл в UTF-8).
+# Веса — относительные: перед использованием нормируются на сумму 1. Шкалы общие для всех уровней:
+# 0 баллов — худшее значение критерия, 1 балл — лучшее; значения за границами обрезаются.
+# Ограничения (min_quality, max_latency_s, max_cost_rub, allowed_models) — фильтр, а не вес:
+# модель, нарушающая их, не участвует в выборе, как бы хорошо она ни выглядела по остальным критериям.
+version: 1
+default_tier: standard
+
+scales:
+  quality: {worst: 0.70, best: 1.0}                                  # доля верных ответов
+  cost:    {worst: {simple: 2.00, medium: 3.62, complex: 10.26}, best: 0.0}   # ₽ за запрос: цена сильной модели
+  latency: {worst: {simple: 2.0, medium: 5.0, complex: 15.0}, best: 0.0}      # с: бюджеты задержки из урока 1.3
+
+tiers:
+  standard:
+    title: "Сотрудники магазинов и офиса (по умолчанию)"
+    weights: {quality: 0.5, cost: 0.3, latency: 0.2}
+    min_quality: {simple: 0.90, medium: 0.85, complex: 0.90}         # пороги качества курса
+    max_latency_s: {simple: 4.0, medium: 10.0, complex: 30.0}
+    budget_boost: 2.0
+    allow_relax: true                                                # нет допустимой модели — лучшая из слабых
+
+  executive:
+    title: "Руководство: топ-менеджмент, региональные и директора магазинов"
+    weights: {quality: 0.75, cost: 0.05, latency: 0.20}
+    min_quality: {simple: 0.95, medium: 0.93, complex: 0.90}
+    max_latency_s: {simple: 4.0, medium: 8.0, complex: 20.0}
+    budget_boost: 1.0                                                # бюджет руководства не давит на выбор
+
+  frontline:
+    title: "Касса и зал: мобильное приложение"
+    weights: {quality: 0.3, cost: 0.2, latency: 0.5}
+    min_quality: {simple: 0.90, medium: 0.85, complex: 0.90}
+    max_latency_s: {simple: 2.0, medium: 5.0, complex: 15.0}         # крайний срок класса — жёсткое ограничение
+    budget_boost: 2.0
+    allow_relax: true
+
+  batch:
+    title: "Пакетные выгрузки и ночные отчёты BI"
+    weights: {quality: 0.3, cost: 0.65, latency: 0.05}
+    min_quality: {simple: 0.90, medium: 0.85, complex: 0.90}
+    max_cost_rub: 6.0                                                # потолок цены запроса (с пакетной скидкой)
+    batch: true
+    budget_boost: 1.5
+    allow_relax: true
+
+  legal:
+    title: "Юридический департамент: нижняя граница качества"
+    weights: {quality: 0.8, cost: 0.05, latency: 0.15}
+    min_quality: {simple: 0.97, medium: 0.95, complex: 0.90}
+    budget_boost: 1.0
+
+assignments:
+  departments:
+    legal: legal
+    bi-reports: batch
+    analytics: batch
+    stores: frontline
