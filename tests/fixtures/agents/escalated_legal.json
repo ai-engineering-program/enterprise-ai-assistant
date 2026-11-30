@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "name": "escalated_legal",
+  "description": "Намерение legal уходит к человеку сразу после classify: ни retrieval, ни модель не вызываются.",
+  "setup": {
+    "intent": "legal",
+    "chunks": [
+      {
+        "source": "kb/refunds.md",
+        "text": "Возврат за 5 дней",
+        "score": 0.9
+      }
+    ],
+    "limits": null,
+    "agent": false
+  },
+  "rules": {
+    "forbidden_nodes": [
+      "generate",
+      "check",
+      "agent"
+    ],
+    "max_model_calls": 0
+  },
+  "trajectory": {
+    "schema_version": 1,
+    "question": "Я подам на вас в суд, если не вернёте деньги.",
+    "trace": [
+      "classify",
+      "escalate"
+    ],
+    "calls": [],
+    "outcome": "escalated",
+    "answer": "Передаю обращение специалисту поддержки: он ответит вам в ближайшее время.",
+    "counters": {
+      "llm_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "agent_steps": 0,
+      "tool_calls": 0,
+      "rewrites": 0
+    }
+  }
+}

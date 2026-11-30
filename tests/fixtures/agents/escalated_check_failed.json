@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "name": "escalated_check_failed",
+  "description": "Граф без лимитов: ответ не прошёл проверку контракта, повторов нет, обращение уходит к человеку.",
+  "setup": {
+    "intent": "refund",
+    "chunks": [
+      {
+        "source": "kb/refunds.md",
+        "text": "Возврат за 5 дней",
+        "score": 0.9
+      }
+    ],
+    "limits": null,
+    "agent": false
+  },
+  "rules": {
+    "required_nodes": [
+      "check",
+      "escalate"
+    ],
+    "forbidden_nodes": [
+      "rewrite",
+      "degrade"
+    ],
+    "max_model_calls": 1
+  },
+  "trajectory": {
+    "schema_version": 1,
+    "question": "Сколько дней даётся на возврат?",
+    "trace": [
+      "classify",
+      "retrieve_kb",
+      "generate",
+      "check",
+      "escalate"
+    ],
+    "calls": [
+      {
+        "kind": "llm",
+        "name": "",
+        "arguments": {},
+        "text": "это не JSON",
+        "is_error": false,
+        "input_tokens": 100,
+        "output_tokens": 20
+      }
+    ],
+    "outcome": "escalated",
+    "answer": "Передаю обращение специалисту поддержки: он ответит вам в ближайшее время.",
+    "counters": {
+      "llm_calls": 1,
+      "input_tokens": 100,
+      "output_tokens": 20,
+      "agent_steps": 0,
+      "tool_calls": 0,
+      "rewrites": 0
+    }
+  }
+}

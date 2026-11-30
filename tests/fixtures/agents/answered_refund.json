@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "name": "answered_refund",
+  "description": "Штатный путь графа 3.1: классификатор, retrieval, один вызов модели, проверка контракта проходит.",
+  "setup": {
+    "intent": "refund",
+    "chunks": [
+      {
+        "source": "kb/refunds.md",
+        "text": "Возврат за 5 дней",
+        "score": 0.9
+      }
+    ],
+    "limits": null,
+    "agent": false
+  },
+  "rules": {
+    "required_nodes": [
+      "check"
+    ],
+    "forbidden_nodes": [
+      "escalate",
+      "degrade"
+    ],
+    "max_model_calls": 1
+  },
+  "trajectory": {
+    "schema_version": 1,
+    "question": "Как вернуть товар, если не подошёл размер?",
+    "trace": [
+      "classify",
+      "retrieve_kb",
+      "generate",
+      "check"
+    ],
+    "calls": [
+      {
+        "kind": "llm",
+        "name": "",
+        "arguments": {},
+        "text": "{\"answer\": \"Заказ 42 отправлен, возврат оформляется за 5 дней.\", \"sources\": [\"kb/refunds.md\"]}",
+        "is_error": false,
+        "input_tokens": 100,
+        "output_tokens": 20
+      }
+    ],
+    "outcome": "answered",
+    "answer": "Заказ 42 отправлен, возврат оформляется за 5 дней.",
+    "counters": {
+      "llm_calls": 1,
+      "input_tokens": 100,
+      "output_tokens": 20,
+      "agent_steps": 0,
+      "tool_calls": 0,
+      "rewrites": 0
+    }
+  }
+}

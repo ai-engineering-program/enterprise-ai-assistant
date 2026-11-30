@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "name": "answered_after_rewrite",
+  "description": "Граф с лимитами: первый ответ не прошёл проверку, одно переписывание с показом ошибок исправляет его.",
+  "setup": {
+    "intent": "refund",
+    "chunks": [
+      {
+        "source": "kb/refunds.md",
+        "text": "Возврат за 5 дней",
+        "score": 0.9
+      }
+    ],
+    "limits": {
+      "max_agent_steps": 6,
+      "max_rewrites": 2,
+      "max_total_tokens": 20000
+    },
+    "agent": false
+  },
+  "rules": {
+    "required_nodes": [
+      "guard_rewrite"
+    ],
+    "forbidden_nodes": [
+      "escalate"
+    ],
+    "max_model_calls": 2
+  },
+  "trajectory": {
+    "schema_version": 1,
+    "question": "Как вернуть товар, если не подошёл размер?",
+    "trace": [
+      "classify",
+      "retrieve_kb",
+      "generate",
+      "check",
+      "guard_rewrite",
+      "rewrite",
+      "check"
+    ],
+    "calls": [
+      {
+        "kind": "llm",
+        "name": "",
+        "arguments": {},
+        "text": "это не JSON",
+        "is_error": false,
+        "input_tokens": 100,
+        "output_tokens": 20
+      },
+      {
+        "kind": "llm",
+        "name": "",
+        "arguments": {},
+        "text": "{\"answer\": \"Заказ 42 отправлен, возврат оформляется за 5 дней.\", \"sources\": [\"kb/refunds.md\"]}",
+        "is_error": false,
+        "input_tokens": 100,
+        "output_tokens": 20
+      }
+    ],
+    "outcome": "answered",
+    "answer": "Заказ 42 отправлен, возврат оформляется за 5 дней.",
+    "counters": {
+      "llm_calls": 2,
+      "input_tokens": 200,
+      "output_tokens": 40,
+      "agent_steps": 0,
+      "tool_calls": 0,
+      "rewrites": 1
+    }
+  }
+}

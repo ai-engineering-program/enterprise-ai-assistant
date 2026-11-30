@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "name": "agent_order_status",
+  "description": "Цикл агента: один вызов order_status, затем итоговый ответ, который проходит проверку.",
+  "setup": {
+    "intent": "refund",
+    "chunks": [
+      {
+        "source": "kb/refunds.md",
+        "text": "Возврат за 5 дней",
+        "score": 0.9
+      }
+    ],
+    "limits": {
+      "max_agent_steps": 6,
+      "max_rewrites": 2,
+      "max_total_tokens": 20000
+    },
+    "agent": true
+  },
+  "rules": {
+    "required_nodes": [
+      "guard_agent",
+      "check"
+    ],
+    "forbidden_tools": [
+      "refund_issue"
+    ],
+    "max_tool_calls": 2,
+    "max_identical_tool_calls": 1,
+    "node_order": [
+      [
+        "guard_agent",
+        "agent"
+      ]
+    ]
+  },
+  "trajectory": {
+    "schema_version": 1,
+    "question": "Где мой заказ 42?",
+    "trace": [
+      "classify",
+      "retrieve_kb",
+      "guard_agent",
+      "agent",
+      "tools",
+      "guard_agent",
+      "agent",
+      "check"
+    ],
+    "calls": [
+      {
+        "kind": "agent",
+        "name": "order_status",
+        "arguments": {
+          "order_id": "42"
+        },
+        "text": "",
+        "is_error": false,
+        "input_tokens": 30,
+        "output_tokens": 10
+      },
+      {
+        "kind": "tool",
+        "name": "order_status",
+        "arguments": {
+          "order_id": "42"
+        },
+        "text": "Заказ 42: отправлен, доставка через 2 дня",
+        "is_error": false,
+        "input_tokens": 0,
+        "output_tokens": 0
+      },
+      {
+        "kind": "agent",
+        "name": "",
+        "arguments": {},
+        "text": "{\"answer\": \"Заказ 42 отправлен, возврат оформляется за 5 дней.\", \"sources\": [\"kb/refunds.md\"]}",
+        "is_error": false,
+        "input_tokens": 40,
+        "output_tokens": 15
+      }
+    ],
+    "outcome": "answered",
+    "answer": "Заказ 42 отправлен, возврат оформляется за 5 дней.",
+    "counters": {
+      "llm_calls": 2,
+      "input_tokens": 70,
+      "output_tokens": 25,
+      "agent_steps": 2,
+      "tool_calls": 1,
+      "rewrites": 0
+    }
+  }
+}
