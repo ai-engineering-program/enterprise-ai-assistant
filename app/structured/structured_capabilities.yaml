@@ -1,0 +1,24 @@
+# Возможности моделей по structured output. Ключи — имена моделей из app/routing/models.yaml.
+# Флаги иллюстративные: в реальном проекте их подтверждают по документации провайдера и замером
+# на своих схемах, а дату проверки обновляют при каждой ревизии (verified_on).
+version: 1
+verified_on: "2026-11-01"
+
+models:
+  strong-default:
+    strict_schema: true    # нативные strict structured outputs по JSON Schema
+    tool_use: true         # function calling / tool use с принудительным выбором инструмента
+    json_mode: true        # режим «ответ — синтаксически валидный JSON»
+    prefill: false         # продолжение заранее заданного начала ответа
+
+  mid-domestic:
+    strict_schema: false
+    tool_use: true
+    json_mode: true
+    prefill: false
+
+  small-local:
+    strict_schema: false
+    tool_use: false
+    json_mode: false
+    prefill: true
