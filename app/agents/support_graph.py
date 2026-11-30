@@ -348,6 +348,8 @@ def tools_node(state: SupportState, tools: ToolRunner) -> dict[str, Any]:
     # TODO: call = state.get("pending_call"); вызова нет -> {"trace": [NODE_TOOLS]}
     # TODO: observation = tools.execute(call); исключение исполнителя -> не пробрасывать:
     #       Observation(call.name, f"{ТипИсключения}: {текст}", is_error=True)
+    # TODO: GraphBubbleUp (из langgraph.errors; им LangGraph реализует interrupt() из урока 3.3) НЕ перехватывать:
+    #       это не ошибка инструмента, а сигнал паузы графа — `except GraphBubbleUp: raise` ДО `except Exception`
     # TODO: вернуть {"messages": [Message(ROLE_TOOL, observation.content, tool_name=observation.tool_name)],
     #       "tool_calls": 1, "pending_call": None, "trace": [NODE_TOOLS],
     #       "observations": [f"{observation.tool_name}: {observation.content}"] (пустой список, если is_error),
