@@ -181,6 +181,14 @@ LLM_TIMEOUT = 30.0        # seconds — LLM can be slow
 
 class QueryRequest(BaseModel):
     text: str
+    # TODO (c08 lesson 7.3): добавить необязательное поле envelope: bool = False — клиент просит ответ-конверт.
+
+
+# TODO (c08 lesson 7.3): конверт ответа (app/hitl/response_envelope.py). Добавить два помощника (имена — часть контракта тестов):
+#   _assess_answer(query, primary_docs) -> tuple[ConfidenceResult, AnswerDecision]
+#       profile = collect_uncertainty(query, retrieval_scores=[chunk.score for chunk in primary_docs])  (урок 6.1)
+#       вернуть (ConfidenceScorer().score(profile), decide_answerability(profile))                      (уроки 6.1, 6.2)
+#   _sources_from_docs(primary_docs) -> list[Source]   — Source(doc_id=chunk.source, title=chunk.source) для каждого чанка
 
 
 async def _retrieve_primary(query: str) -> list[str]:
@@ -265,6 +273,13 @@ async def query(request: QueryRequest) -> JSONResponse:
         # Ответ и заголовки не меняются; account_request не бросает исключений, а тексты в журнал не пишет.
         # Когда появится вызов LLM: передать usage=TokenUsage(...) из ответа провайдера, а в PromptParts —
         # системную инструкцию, описания инструментов и историю диалога.
+
+        # TODO (c08 lesson 7.3): если request.envelope — собрать конверт и вернуть его В ДОПОЛНЕНИЕ к старым полям:
+        #   confidence, decision = _assess_answer(request.text, primary_docs)
+        #   envelope = build_envelope(answer, confidence, decision=decision, sources=_sources_from_docs(primary_docs))
+        #   content = {"answer": envelope.text, "status": "ok", "envelope": envelope.to_client_dict()}
+        # Без envelope=true ответ остаётся прежним ({"answer", "status"}): существующие клиенты и тесты не меняются.
+        # Вызов _assess_answer только внутри ветки envelope: сбой оценки не должен ломать обычные запросы.
 
         elapsed_ms = int((time.perf_counter() - start) * 1000)
         return JSONResponse(
