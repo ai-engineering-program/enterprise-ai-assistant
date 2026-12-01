@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vllm-inference
+  labels:
+    app: vllm-inference
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: vllm-inference
+  # TODO: strategy: RollingUpdate; maxUnavailable: 0 (старая реплика не уходит, пока новая не стала ready),
+  #       maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app: vllm-inference
+    spec:
+      # TODO: terminationGracePeriodSeconds >= PRESTOP_DELAY_SECONDS + DRAIN_DEADLINE_SECONDS + запас 10 с
+      # TODO: tolerations: ключ nvidia.com/gpu, operator Exists, effect NoSchedule (taint GPU-пула)
+      containers:
+        - name: vllm
+          image: registry.example.com/enterprise-ai/inference:1.0.0
+          ports:
+            - name: http
+              containerPort: 8000
+          # TODO: env — DRAIN_DEADLINE_SECONDS="120" и PRESTOP_DELAY_SECONDS="10" (значения — строки)
+          # TODO: resources — запрос GPU через nvidia.com/gpu: 1 (в limits; если указываете в requests, то то же значение),
+          #       плюс cpu и memory на ваш выбор
+          # TODO: startupProbe  — httpGet на /health/startup, окно (initialDelaySeconds + periodSeconds * failureThreshold)
+          #       не меньше 600 с и не больше 1800 с
+          # TODO: readinessProbe — httpGet на /health/ready, periodSeconds <= 10, окно не больше 30 с
+          # TODO: livenessProbe  — httpGet на /health/live, окно не меньше 30 с
+          # TODO: lifecycle.preStop — exec: sh -c "sleep $PRESTOP_DELAY_SECONDS"
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: vllm-inference
+spec: {}
+# TODO: selector.matchLabels как у подов Deployment
+# TODO: ровно одно из minAvailable / maxUnavailable — целое число от 1 до replicas - 1
