@@ -14,7 +14,7 @@
 | [6 — Структурированный вывод + Экономика](https://stepik.org/a/308859) | Слой structured output (`app/structured/`), кеш (`app/cache/`), экономика (`app/economics/`) | `c06-*` |
 | 7 — Агенты и рабочие процессы | Слой агентов и workflow (`app/agents/`): агентный цикл, инструменты, LangGraph, память, multi-agent, guard-ы, оркестрация | `c07-*` |
 | 8 — Оценка LLM и LLMOps | Слой качества: оценка и релизы (`app/evaluation/`), observability (`app/observability/`), human-in-the-loop (`app/hitl/`), data flywheel (`app/flywheel/`) | `c08-*` |
-| 9 — Надежность + Вывод | Слой надежности (`app/reliability/`) | `c09-*` |
+| 9 — Надёжность LLM-систем | Слой надёжности (`app/reliability/`): дедлайны, ретраи, circuit breaker, bulkheads, лестница деградации, admission control, chaos-тесты, итоговый стек; локальный inference (`app/llm/`): Ollama, llama.cpp, vLLM, batching, KV cache, квантование | `c09-*` |
 | 10 — Развертывание и масштабирование | Конфигурация масштабирования | `c10-*` |
 | 11 — Финальный проект | Полная производственная система | `c11-*` |
 
@@ -33,11 +33,11 @@ app/
 ├── evaluation/      ← Оценка и релизы — eval-кейсы, датасеты, метрики, LLM-судья, регрессия в CI, release gate, A/B, online-оценка (Курс 8; карта модулей курса — app/evaluation/README.md)
 ├── hitl/            ← Human-in-the-loop — неопределённость, confidence, эскалация, очереди проверки, approval, конверт ответа (Курс 8)
 ├── flywheel/        ← Data flywheel — обратная связь, неявные сигналы, LLM-разметка, исправления, дрейф, цикл улучшения (Курс 8)
-├── reliability/     ← Надежность — защитник цепи, повторные попытки (Курс 9)
+├── reliability/     ← Надёжность — дедлайны, ретраи, circuit breaker, bulkheads, деградация, admission control, SLO, chaos, итоговый стек (Курс 9; карта модулей курса — app/reliability/README.md)
 ├── cache/           ← Кеш — prompt caching, кеш ответов, семантический кеш, инвалидация (Курс 6)
 ├── economics/       ← Экономика — токенные бюджеты, учёт токенов, экономика кеша, batch, ROI (Курс 6)
 ├── observability/   ← Трассировка, экспорт в Langfuse, задержка, токены и стоимость, алерты на качество (Курс 8)
-├── llm/             ← Клиенты провайдеров LLM — OpenAI, Anthropic (Курс 1)
+├── llm/             ← Inference-бэкенды — OpenAI-совместимый клиент, Ollama, llama.cpp, vLLM, реестр, batching, KV cache, квантование и eval-гейт (Курс 9)
 └── core/            ← Общие утилиты, конфигурация, базовые классы (Курс 1)
 tests/
 requirements.txt
