@@ -16,7 +16,7 @@
 | 8 — Оценка LLM и LLMOps | Слой качества: оценка и релизы (`app/evaluation/`), observability (`app/observability/`), human-in-the-loop (`app/hitl/`), data flywheel (`app/flywheel/`) | `c08-*` |
 | 9 — Надёжность LLM-систем | Слой надёжности (`app/reliability/`): дедлайны, ретраи, circuit breaker, bulkheads, лестница деградации, admission control, chaos-тесты, итоговый стек; локальный inference (`app/llm/`): Ollama, llama.cpp, vLLM, batching, KV cache, квантование | `c09-*` |
 | 10 — Деплой LLM в production | Слой Deployment + Scaling (`app/scaling/`): сигналы насыщения, очереди и fair scheduling, GPU/CPU-роутер, балансировщик с prefix affinity, autoscaling с warm pool, spillover в облако, canary-выкатка, итоговая платформа «пиковый день»; образ и манифест (`deploy/`), runbooks (`docs/runbooks/`) | `c10-*` |
-| 11 — Финальный проект | Полная производственная система | `c11-*` |
+| 11 — Финальный проект | Слой Production (`app/production/`): стенд системы, инвентарь и контракты слоёв, composition root, сквозной путь запроса, failure injection и game day, debugging по трейсам и replay, оптимизация и экономика, governance и контролируемая feedback-петля, ревью готовности и неделя запуска; ADR (`docs/adr/`), шаблон postmortem (`docs/postmortems/`) | `c11-*`, `v11.0-production` |
 
 ## Структура репозитория
 
@@ -39,10 +39,13 @@ app/
 ├── observability/   ← Трассировка, экспорт в Langfuse, задержка, токены и стоимость, алерты на качество (Курс 8)
 ├── llm/             ← Inference-бэкенды — OpenAI-совместимый клиент, Ollama, llama.cpp, vLLM, реестр, batching, KV cache, квантование и eval-гейт (Курс 9)
 ├── scaling/         ← Deployment + Scaling — сигналы, очереди, роутер железа, балансировщик, autoscaling, spillover, выкатка, итоговая платформа (Курс 10; карта модулей курса — app/scaling/README.md)
+├── production/      ← Финальный проект — сборка слоёв курсов 1–10 в одну систему: стенд, контракты, конвейер, failure injection, debugging, оптимизация, экономика, governance, readiness и неделя запуска (Курс 11; карта модулей курса — app/production/README.md)
 └── core/            ← Общие утилиты, конфигурация, базовые классы (Курс 1)
 tests/
 deploy/              ← Образ inference-реплики и манифест Kubernetes (Курс 10)
 docs/runbooks/       ← Runbooks: всплеск трафика на GPU, backlog очереди (Курс 10)
+docs/adr/            ← Архитектурные решения (ADR) финального проекта (Курс 11)
+docs/postmortems/    ← Шаблон blameless postmortem (Курс 11)
 requirements.txt
 ```
 
