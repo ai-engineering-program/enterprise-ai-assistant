@@ -380,7 +380,7 @@ STAGE_HITL = "hitl"
 STAGE_BACKOFF = "backoff"   # пауза между повторами: только в Outcome.stage_latency, отдельного span нет
 
 ATTR_REQUEST_ID = "app.request.id"
-ATTR_TENANT = "app.tenant"
+ATTR_TENANT = "app.tenant.id"                   # = app.observability.usage.ATTR_TENANT и telemetry.ATTR_TENANT
 ATTR_REQUEST_CLASS = "app.request.class"
 ATTR_SLICE = "app.request.slice"
 ATTR_DATA_CLASS = "app.data.class"
@@ -392,7 +392,7 @@ ATTR_RETRY_LAYER = "app.retry.layer"             # какой слой иниц�
 ATTR_LLM_PURPOSE = "app.llm.purpose"             # answer / retry / repair / fallback / agent_step
 ATTR_LLM_OUTCOME = "app.llm.outcome"             # ok / error / timeout / malformed
 ATTR_CACHE_HIT = "app.cache.hit"
-ATTR_PREFIX_CACHE_HIT = "app.prefix_cache.hit"
+ATTR_PREFIX_CACHE_HIT = "app.prefix_cache_hit"    # = telemetry.ATTR_PREFIX_CACHE_HIT
 ATTR_SOURCES = "app.retrieval.sources"           # строка "a,b,c"
 ATTR_TOP_SOURCE = "app.retrieval.top_source"
 ATTR_RERANKER = "app.rerank.model"
