@@ -8,6 +8,36 @@ Each key corresponds to a component built across the six modules of
 the AI System Architecture course.
 """
 
+from pathlib import Path
+from typing import Any
+
+# Course 11 (lesson 8.1): modules of the app/production/ layer. Order follows the lesson plan of the course.
+PRODUCTION_MODULES = (
+    "testkit",
+    "inventory",
+    "contracts",
+    "assembly",
+    "pipeline",
+    "jobs",
+    "telemetry",
+    "fault_matrix",
+    "storm",
+    "silent_faults",
+    "replay",
+    "trace_diff",
+    "postmortem",
+    "optimization",
+    "tuning",
+    "unit_economics",
+    "business_case",
+    "governance",
+    "flywheel_integration",
+    "control_loop",
+    "readiness",
+    "launch",
+)
+PRODUCTION_REQUIRED_ADRS = ("0001", "0002", "0003")
+
 ARCHITECTURE_SPEC = {
     # Module 1 — API layer and auth
     "api_layer": {
@@ -87,4 +117,24 @@ ARCHITECTURE_SPEC = {
         "cost_tracking": True,
         "description": "Full-stack observability with trace_id propagation",
     },
+    # Course 11 — production layer: the layers of courses 1-10 assembled into one system
+    "production_layer": {
+        "enabled": True,
+        "package": "app.production",
+        "modules": list(PRODUCTION_MODULES),
+        "description": "Composition root, contracts, telemetry, failure injection, governance, readiness review",
+    },
 }
+
+
+def production_layer_spec(root: Path, required_adrs: tuple[str, ...] = PRODUCTION_REQUIRED_ADRS) -> dict[str, Any]:
+    # TODO: observed state of the production layer under the repo folder root (not the intended spec above).
+    #       Return a dict with the keys:
+    #         "modules"              - names from PRODUCTION_MODULES whose file root/app/production/<name>.py exists (spec order)
+    #         "missing_modules"      - the rest (spec order)
+    #         "adr_count"            - number of root/docs/adr/*.md files except TEMPLATE.md (no folder -> 0)
+    #         "missing_adrs"         - prefixes from required_adrs that no ADR file name starts with
+    #         "runbook_count"        - number of root/docs/runbooks/*.md files (no folder -> 0)
+    #         "postmortem_template"  - root/docs/postmortems/TEMPLATE.md exists
+    #         "enabled"              - True if there are no missing modules, no missing ADRs, runbook_count > 0 and the template exists
+    ...
